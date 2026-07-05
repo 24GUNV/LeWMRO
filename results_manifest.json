@@ -1,0 +1,253 @@
+{
+  "artifact": {
+    "name": "Closed-Loop MPC Exposes Hidden Failure Modes in Latent World-Model Planning from Offline Data",
+    "type": "anonymous aggregate results manifest",
+    "created_for": "ICML 2026 Workshop on Decision-Making from Offline Datasets to Online Adaptation",
+    "date": "2026-05-04",
+    "units": "success rates are percentages unless otherwise stated"
+  },
+  "global_protocol": {
+    "planning_horizon_chunks": 15,
+    "default_replan_interval_chunks": 3,
+    "primitive_steps_per_chunk": 5,
+    "default_running_gamma": 0.95,
+    "cem": {
+      "candidates": 300,
+      "iterations": 30,
+      "elite_count": 30
+    },
+    "success_metric": "environment termination signal",
+    "evaluation_start_protocol": "row-sampled valid dataset states with future goal states unless otherwise stated"
+  },
+  "standard_objectives": [
+    {
+      "task": "PushT standard",
+      "n": 200,
+      "terminal_at_h": 17.0,
+      "terminal_at_h_wilson95": [12.4, 22.8],
+      "prefix_at_k": 94.5,
+      "prefix_at_k_wilson95": [90.4, 96.9],
+      "running_gamma_0_95": 86.5,
+      "running_gamma_0_95_wilson95": [81.1, 90.6]
+    },
+    {
+      "task": "TwoRoom",
+      "n": 200,
+      "terminal_at_h": 52.0,
+      "terminal_at_h_wilson95": [45.1, 58.8],
+      "prefix_at_k": 83.5,
+      "prefix_at_k_wilson95": [77.7, 88.0],
+      "running_gamma_0_95": 88.0,
+      "running_gamma_0_95_wilson95": [82.8, 91.8]
+    },
+    {
+      "task": "Reacher",
+      "n": 200,
+      "terminal_at_h": 20.5,
+      "terminal_at_h_wilson95": [15.5, 26.6],
+      "prefix_at_k": null,
+      "prefix_at_k_wilson95": null,
+      "running_gamma_0_95": 100.0,
+      "running_gamma_0_95_wilson95": [98.1, 100.0]
+    },
+    {
+      "task": "Cube",
+      "n": 100,
+      "terminal_at_h": 54.0,
+      "terminal_at_h_wilson95": [44.3, 63.4],
+      "prefix_at_k": null,
+      "prefix_at_k_wilson95": null,
+      "running_gamma_0_95": 67.0,
+      "running_gamma_0_95_wilson95": [57.3, 75.4]
+    }
+  ],
+  "interval_sweep_h15": [
+    {
+      "task": "PushT standard",
+      "n": 200,
+      "cells_are": "terminal_at_h / running_gamma_0_95",
+      "k1": [16.0, 92.0],
+      "k3": [17.0, 86.5],
+      "k5": [13.0, 88.0],
+      "k15": [36.0, 79.0]
+    },
+    {
+      "task": "TwoRoom",
+      "n": 200,
+      "cells_are": "terminal_at_h / running_gamma_0_95",
+      "k1": [45.0, 90.0],
+      "k3": [52.0, 88.0],
+      "k5": [58.5, 88.5],
+      "k15": [77.5, 87.0]
+    },
+    {
+      "task": "Reacher",
+      "n": 200,
+      "cells_are": "terminal_at_h / running_gamma_0_95",
+      "k1": [19.0, 100.0],
+      "k3": [20.5, 100.0],
+      "k5": [21.5, 99.5],
+      "k15": [41.0, 73.0]
+    }
+  ],
+  "tworoom_far_door_v2_scalar": {
+    "task": "TwoRoom Far Door v2",
+    "n": 200,
+    "planning_horizon_chunks": 15,
+    "replan_interval_chunks": 3,
+    "results": [
+      {"objective": "terminal_at_h", "success": 7.0},
+      {"objective": "prefix_terminal_at_k", "success": 20.5},
+      {"objective": "running_gamma_0_95", "success": 14.5},
+      {"objective": "prefix_value_alpha_0_25", "success": 22.0},
+      {"objective": "prefix_value_alpha_0_50", "success": 26.5},
+      {"objective": "prefix_value_alpha_1_00", "success": 20.5}
+    ]
+  },
+  "tworoom_far_door_v2_waypoints": {
+    "task": "TwoRoom Far Door v2",
+    "folds": 5,
+    "split": "held-out episode-id modulo folds with same-episode leakage removed",
+    "results": [
+      {
+        "selector": "Direct final goal",
+        "fold_successes": [83.0, 76.0, 76.5, 79.5, 79.0],
+        "mean": 78.8,
+        "std": 2.5
+      },
+      {
+        "selector": "Nearest held-out library waypoint",
+        "fold_successes": [92.0, 92.5, 94.0, 93.5, 91.5],
+        "mean": 92.7,
+        "std": 0.9
+      },
+      {
+        "selector": "Raw LeWM latent-to-goal",
+        "fold_successes": [95.0, 87.0, 83.5, 92.0, 94.0],
+        "mean": 90.3,
+        "std": 4.4
+      },
+      {
+        "selector": "Learned control metric",
+        "fold_successes": [92.0, 85.5, 84.5, 91.5, 89.0],
+        "mean": 88.5,
+        "std": 3.0
+      }
+    ]
+  },
+  "tworoom_far_door_v2_graph_value": {
+    "task": "TwoRoom Far Door v2",
+    "folds": 5,
+    "split": "held-out episode-id modulo folds with same-episode leakage removed",
+    "notes": "go25 is the matched graph-value ablation under the default 25-step goal offset; go40 is a longer-goal stress test",
+    "results": [
+      {
+        "setting": "go25",
+        "selector": "Nearest held-out library waypoint",
+        "fold_successes": [92.0, 92.5, 94.0, 93.5, 91.5],
+        "mean": 92.7,
+        "std": 0.9
+      },
+      {
+        "setting": "go25",
+        "selector": "Raw LeWM latent-to-goal",
+        "fold_successes": [89.5, 84.0, 83.0, 89.0, 91.0],
+        "mean": 87.3,
+        "std": 3.2
+      },
+      {
+        "setting": "go25",
+        "selector": "Graph value, current weight 0.0",
+        "fold_successes": [95.0, 91.5, 89.0, 93.0, 89.0],
+        "mean": 91.5,
+        "std": 2.3
+      },
+      {
+        "setting": "go25",
+        "selector": "Graph value, current weight 0.25",
+        "fold_successes": [89.5, 92.0, 90.0, 91.0, 90.5],
+        "mean": 90.6,
+        "std": 0.9
+      },
+      {
+        "setting": "go25",
+        "selector": "Graph value, current weight 0.5",
+        "fold_successes": [86.0, 91.5, 89.5, 89.5, 90.0],
+        "mean": 89.3,
+        "std": 1.8
+      },
+      {
+        "setting": "go25",
+        "selector": "Graph value, current weight 1.0",
+        "fold_successes": [88.5, 90.5, 93.5, 90.0, 87.0],
+        "mean": 89.9,
+        "std": 2.2
+      },
+      {
+        "setting": "go25",
+        "selector": "Graph value, current weight 2.0",
+        "fold_successes": [91.0, 89.0, 94.0, 89.5, 88.5],
+        "mean": 90.4,
+        "std": 2.0
+      },
+      {
+        "setting": "go40",
+        "selector": "Raw LeWM latent-to-goal",
+        "fold_successes": [70.5, 65.5, 61.0, 71.5, 67.5],
+        "mean": 67.2,
+        "std": 3.8
+      },
+      {
+        "setting": "go40",
+        "selector": "Graph-state distance",
+        "fold_successes": [64.5, 67.0, 69.5, 73.0, 67.0],
+        "mean": 68.2,
+        "std": 2.9
+      },
+      {
+        "setting": "go40",
+        "selector": "Graph value, current weight 1.0",
+        "fold_successes": [64.5, 76.0, 70.0, 77.5, 65.5],
+        "mean": 70.7,
+        "std": 5.3
+      }
+    ]
+  },
+  "pusht_gate_v2": {
+    "status": "appendix-only protocol caveat",
+    "scalar_original_arbitrary_row_evaluation": {
+      "n": 200,
+      "results": [
+        {"objective": "terminal_at_h", "success": 3.0},
+        {"objective": "prefix_terminal_at_k", "success": 3.5},
+        {"objective": "running_gamma_0_95", "success": 3.0},
+        {"objective": "prefix_value_alpha_0_25", "success": 4.0},
+        {"objective": "prefix_value_alpha_0_50", "success": 3.5},
+        {"objective": "prefix_value_alpha_1_00", "success": 3.5}
+      ]
+    },
+    "expert_replay_diagnostic": [
+      {"start_rows": "All valid starts", "n": 200, "expert_replay_success": 21.5},
+      {"start_rows": "Episode starts only", "n": 74, "expert_replay_success": 91.9},
+      {"start_rows": "Nonzero starts", "n": 200, "expert_replay_success": 16.5}
+    ],
+    "step_zero_episode_start_evaluation": {
+      "n": 74,
+      "results": [
+        {"method": "terminal_at_h", "success": 0.0},
+        {"method": "prefix_terminal_at_k", "success": 0.0},
+        {"method": "running_gamma_0_95", "success": 0.0},
+        {"method": "Waypoint direct goal, learned local actuator", "success": 13.5},
+        {"method": "Waypoint nearest, learned local actuator", "success": 8.1},
+        {"method": "Waypoint raw latent, learned local actuator", "success": 10.8},
+        {"method": "Waypoint nearest, selected demo action chunk", "success": 10.8},
+        {"method": "Waypoint raw latent, selected demo action chunk", "success": 1.4}
+      ]
+    }
+  },
+  "artifact_caveats": [
+    "This manifest contains aggregate values, not raw trajectories or raw cluster logs.",
+    "The full local repository was not attached because it contains cluster-specific paths, job logs, and identity-bearing metadata.",
+    "Cube uses n=100; the other representative standard-task confidence intervals use n=200."
+  ]
+}
